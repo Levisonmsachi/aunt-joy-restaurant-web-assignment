@@ -1,0 +1,1451 @@
+/* ============================================= */
+/* LEVVIE ORDER HISTORY - LEVVIE-LIVVIE DESIGN SYSTEM */
+/* ============================================= */
+
+
+/* FOR REMEMBER REMEMBERANCE I WILL USE MY NAME HERE FOR CSS CLASSES */
+/* THIS IS 4:33AM 27 NOVERMBER 2025 BEEN DEBUGGING ALL NIGHT SINCE YESTERDAY 26 NOVEMBER */
+
+
+/* Import base design tokens */
+:root {
+    /* Animation speeds */
+    --levvie-transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --levvie-transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --levvie-transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* Elevation levels */
+    --levvie-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+    --levvie-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.06);
+    --levvie-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --levvie-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+    --levvie-shadow-xl: 0 16px 32px rgba(0, 0, 0, 0.16);
+    --levvie-shadow-2xl: 0 24px 48px rgba(0, 0, 0, 0.2);
+    
+    /* Border radius */
+    --levvie-radius-sm: 8px;
+    --levvie-radius-md: 12px;
+    --levvie-radius-lg: 16px;
+    --levvie-radius-xl: 20px;
+    --levvie-radius-2xl: 24px;
+    --levvie-radius-full: 9999px;
+    
+    /* Spacing */
+    --levvie-space-1: 4px;
+    --levvie-space-2: 8px;
+    --levvie-space-3: 12px;
+    --levvie-space-4: 16px;
+    --levvie-space-5: 20px;
+    --levvie-space-6: 24px;
+    --levvie-space-8: 32px;
+    --levvie-space-10: 40px;
+    --levvie-space-12: 48px;
+    --levvie-space-16: 64px;
+    --levvie-space-20: 80px;
+}
+
+/* Base Page Styles */
+.levvie-order-history-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, 
+        var(--neutral-50) 0%, 
+        var(--neutral-100) 30%, 
+        var(--neutral-50) 100%);
+    background-attachment: fixed;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* Container */
+.levvie-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 var(--levvie-space-6);
+    width: 100%;
+}
+
+
+/* Hero Section */
+.levvie-order-history-hero {
+    position: relative;
+    padding: var(--levvie-space-20) 0 var(--levvie-space-16);
+    background: linear-gradient(135deg, 
+        var(--primary-500) 0%, 
+        var(--primary-600) 25%, 
+        var(--primary-700) 100%);
+    color: white;
+    overflow: hidden;
+}
+
+.levvie-hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+}
+
+.levvie-hero-orb {
+    position: absolute;
+    border-radius: var(--levvie-radius-full);
+    filter: blur(40px);
+    opacity: 0.1;
+}
+
+.levvie-orb-1 {
+    width: 300px;
+    height: 300px;
+    background: white;
+    top: -150px;
+    right: -100px;
+    animation: levvie-float 20s infinite ease-in-out;
+}
+
+.levvie-orb-2 {
+    width: 200px;
+    height: 200px;
+    background: var(--primary-400);
+    bottom: -100px;
+    left: -50px;
+    animation: levvie-float 25s infinite ease-in-out reverse;
+}
+
+.levvie-orb-3 {
+    width: 150px;
+    height: 150px;
+    background: var(--primary-300);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: levvie-pulse 10s infinite ease-in-out;
+}
+
+.levvie-hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.levvie-hero-title {
+    position: relative;
+    font-size: 4rem;
+    font-weight: 800;
+    margin-bottom: var(--levvie-space-4);
+    line-height: 1.1;
+}
+
+.levvie-hero-title-text {
+    position: relative;
+    display: inline-block;
+    background: linear-gradient(135deg, 
+        rgba(255, 255, 255, 1) 0%, 
+        rgba(255, 255, 255, 0.8) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: levvie-textReveal 1s ease-out;
+}
+
+.levvie-hero-title-gradient {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, 
+        rgba(255, 255, 255, 0.2) 0%, 
+        transparent 50%, 
+        rgba(255, 255, 255, 0.1) 100%);
+    filter: blur(20px);
+    opacity: 0.5;
+    animation: levvie-gradientPulse 3s infinite ease-in-out;
+}
+
+.levvie-hero-subtitle {
+    font-size: 1.25rem;
+    opacity: 0.9;
+    margin-bottom: var(--levvie-space-8);
+    animation: levvie-fadeInUp 0.6s ease-out 0.2s both;
+}
+
+.levvie-hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: var(--levvie-space-4);
+    animation: levvie-fadeInUp 0.6s ease-out 0.4s both;
+}
+
+.levvie-stat-badge {
+    display: flex;
+    align-items: center;
+    gap: var(--levvie-space-3);
+    padding: var(--levvie-space-4) var(--levvie-space-6);
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: var(--levvie-radius-xl);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all var(--levvie-transition-normal);
+}
+
+.levvie-stat-badge:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+.levvie-stat-icon {
+    width: 32px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: var(--levvie-radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.levvie-stat-icon i {
+    font-size: 1rem;
+    color: white;
+}
+
+.levvie-stat-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.levvie-stat-label {
+    font-size: 0.75rem;
+    opacity: 0.8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.levvie-stat-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+/* Order History Content */
+.levvie-order-history-content {
+    padding: var(--levvie-space-16) 0 var(--levvie-space-20);
+}
+
+/* Filters Card */
+.levvie-filters-card {
+    background: white;
+    border-radius: var(--levvie-radius-xl);
+    box-shadow: var(--levvie-shadow-lg);
+    margin-bottom: var(--levvie-space-8);
+    overflow: hidden;
+    border: 1px solid var(--neutral-200);
+    animation: levvie-slideUp 0.5s ease-out;
+}
+
+.levvie-filters-header {
+    padding: var(--levvie-space-6);
+    border-bottom: 1px solid var(--neutral-200);
+    background: linear-gradient(135deg, var(--neutral-50), var(--neutral-100));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.levvie-filters-title {
+    display: flex;
+    align-items: center;
+    gap: var(--levvie-space-3);
+    font-size: 1.25rem;
+    color: var(--neutral-900);
+    margin: 0;
+    font-weight: 600;
+}
+
+.levvie-filter-icon {
+    color: var(--primary-500);
+    font-size: 1rem;
+}
+
+.levvie-clear-filters-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--levvie-space-2);
+    padding: var(--levvie-space-2) var(--levvie-space-4);
+    background: var(--neutral-100);
+    border: 1px solid var(--neutral-300);
+    border-radius: var(--levvie-radius-md);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--neutral-700);
+    cursor: pointer;
+    transition: all var(--levvie-transition-normal);
+}
+
+.levvie-clear-filters-btn:hover {
+    background: var(--neutral-200);
+    transform: translateY(-1px);
+}
+
+.levvie-filters-body {
+    padding: var(--levvie-space-6);
+}
+
+.levvie-filter-row {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--levvie-space-8);
+    margin-bottom: var(--levvie-space-6);
+}
+
+.levvie-filter-row:last-child {
+    margin-bottom: 0;
+}
+
+.levvie-filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--levvie-space-3);
+}
+
+.levvie-filter-label {
+    display: flex;
+    align-items: center;
+    gap: var(--levvie-space-2);
+    font-weight: 600;
+    color: var(--neutral-800);
+    font-size: 0.9375rem;
+}
+
+.levvie-filter-label-icon {
+    color: var(--primary-500);
+    width: 16px;
+    font-size: 0.875rem;
+}
+
+/* Status Filters */
+.levvie-status-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--levvie-space-2);
+}
+
+.levvie-status-filter {
+    display: flex;
+    align-items: center;
+    gap: var(--levvie-space-2);
+    padding: var(--levvie-space-2) var(--levvie-space-4);
+    background: var(--neutral-100);
+    border: 1px solid var(--neutral-300);
+    border-radius: var(--levvie-radius-full);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--neutral-700);
+    cursor: pointer;
+    transition: all var(--levvie-transition-normal);
+    position: relative;
+    overflow: hidden;
+}
+
+.levvie-status-filter:hover {
+    background: var(--neutral-200);
+    transform: translateY(-1px);
+}
+
+.levvie-status-filter.levvie-active {
+    background: var(--primary-500);
+    color: white;
+    border-color: var(--primary-500);
+    box-shadow: 0 2px 8px rgba(255, 152, 0, 0.2);
+}
+
+.levvie-status-filter-badge {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--levvie-radius-full);
+    flex-shrink: 0;
+}
+
+.levvie-badge-pending { background: var(--warning); }
+.levvie-badge-confirmed { background: var(--info); }
+.levvie-badge-preparing { background: var(--primary-500); }
+.levvie-badge-ready { background: var(--success); }
+.levvie-badge-delivered { background: var(--success); }
+.levvie-badge-cancelled { background: var(--error); }
+
+/* Date Range */
+.levvie-date-range {
+    display: flex;
+    align-items: center;
+    gap: var(--levvie-space-3);
+}
+
+.levvie-date-input-wrapper {
+    position: relative;
+    flex: 1;
+}
+
+.levvie-date-input {
+    width: 100%;
+    padding: var(--levvie-space-2) var(--levvie-space-3) var(--levvie-space-2) calc(var(--levvie-space-3) + 20px);
+    border: 1px solid var(--neutral-300);
+    border-radius: var(--levvie-radius-md);
+    font-family: inherit;
+    font-size: 0.875rem;
+    transition: all var(--levvie-transition-normal);
+    background: white;
+}
+
+.levvie-date-input:focus {
+    outline: none;
+    border-color: var(--primary-500);
+    box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.1);
+}
+
+.levvie-date-input-icon {
+    position: absolute;
+    left: var(--levvie-space-3);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--neutral-500);
+    font-size: 0.875rem;
+}
+
+.levvie-date-separator {
+    color: var(--neutral-600);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+/* Sort Select */
+.levvie-sort-select-wrapper {
+    position: relative;
+}
+
+.levvie-sort-select {
+    width: 100%;
+    padding: var(--levvie-space-2) calc(var(--levvie-space-3) + 20px) var(--levvie-space-2) var(--levvie-space-3);
+    border: 1px solid var(--neutral-300);
+    border-radius: var(--levvie-radius-md);
+    font-family: inherit;
+    font-size: 0.875rem;
+    background: white;
+    cursor: pointer;
+    appearance: none;
+    transition: all var(--levvie-transition-normal);
+}
+
+.levvie-sort-select:focus {
+    outline: none;
+    border-color: var(--primary-500);
+    box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.1);
+}
+
+.levvie-sort-select-icon {
+    position: absolute;
+    right: var(--levvie-space-3);
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--neutral-500);
+    font-size: 0.875rem;
+    pointer-events: none;
+}
+
+/* Buttons */
+.levvie-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--levvie-space-2);
+    padding: var(--levvie-space-2) var(--levvie-space-4);
+    border-radius: var(--levvie-radius-md);
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all var(--levvie-transition-normal);
+    border: none;
+    font-family: inherit;
+    position: relative;
+    overflow: hidden;
+}
+
+.levvie-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: currentColor;
+    opacity: 0;
+    transition: opacity var(--levvie-transition-normal);
+}
+
+.levvie-btn:hover::before {
+    opacity: 0.1;
+}
+
+.levvie-btn-sm {
+    padding: var(--levvie-space-2) var(--levvie-space-3);
+    font-size: 0.8125rem;
+}
+
+.levvie-btn-icon {
+    font-size: 0.875rem;
+}
+
+.levvie-btn-primary {
+    background: linear-gradient(135deg, var(--primary-500), var(--primary-600));
+    color: white;
+    box-shadow: 0 2px 8px rgba(255, 152, 0, 0.2);
+}
+
+.levvie-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(255, 152, 0, 0.3);
+}
+
+.levvie-btn-secondary {
+    background: var(--neutral-100);
+    color: var(--neutral-700);
+    border: 1px solid var(--neutral-300);
+}
+
+.levvie-btn-secondary:hover {
+    background: var(--neutral-200);
+    transform: translateY(-2px);
+    box-shadow: var(--levvie-shadow-sm);
+}
+
+.levvie-btn-outline {
+    background: transparent;
+    color: var(--primary-600);
+    border: 1px solid var(--primary-600);
+}
+
+.levvie-btn-outline:hover {
+    background: var(--primary-50);
+    transform: translateY(-2px);
+    box-shadow: 0 2px 8px rgba(255, 152, 0, 0.1);
+}
+
+.levvie-apply-date-filter {
+    white-space: nowrap;
+}
+
+/* Orders Grid */
+.levvie-orders-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--levvie-space-6);
+    animation: levvie-fadeInUp 0.6s ease-out 0.2s both;
+}
+
+/* Order Card */
+.levvie-order-card {
+    background: white;
+    border-radius: var(--levvie-radius-xl);
+    box-shadow: var(--levvie-shadow-md);
+    border: 1px solid var(--neutral-200);
+    overflow: hidden;
+    transition: all var(--levvie-transition-normal);
+    position: relative;
+    animation: levvie-cardAppear 0.5s ease-out;
+    animation-fill-mode: both;
+}
+
+.levvie-animated-card {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: levvie-cardAppear 0.5s ease-out forwards;
+}
+
+@keyframes levvie-cardAppear {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.levvie-order-card:hover {
+    box-shadow: var(--levvie-shadow-xl);
+    transform: translateY(-4px);
+    border-color: var(--primary-300);
+}
+
+.levvie-order-decoration {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.levvie-order-corner {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    border: 2px solid transparent;
+}
+
+.levvie-corner-top-left {
+    top: 0;
+    left: 0;
+    border-top-color: var(--primary-500);
+    border-left-color: var(--primary-500);
+    border-top-left-radius: var(--levvie-radius-xl);
+}
+
+.levvie-corner-top-right {
+    top: 0;
+    right: 0;
+    border-top-color: var(--primary-500);
+    border-right-color: var(--primary-500);
+    border-top-right-radius: var(--levvie-radius-xl);
+}
+
+.levvie-corner-bottom-left {
+    bottom: 0;
+    left: 0;
+    border-bottom-color: var(--primary-500);
+    border-left-color: var(--primary-500);
+    border-bottom-left-radius: var(--levvie-radius-xl);
+}
+
+.levvie-corner-bottom-right {
+    bottom: 0;
+    right: 0;
+    border-bottom-color: var(--primary-500);
+    border-right-color: var(--primary-500);
+    border-bottom-right-radius: var(--levvie-radius-xl);
+}
+
+/* Order Header */
+.levvie-order-header {
+    padding: var(--levvie-space-6) var(--levvie-space-6) 0;
+}
+
+.levvie-order-header-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--levvie-space-4);
+}
+
+.levvie-order-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--levvie-space-4);
+}
+
+.levvie-order-id,
+.levvie-order-date,
+.levvie-order-time,
+.levvie-order-time-ago {
+    display: flex;
+    align-items: center;
+    gap: var(--levvie-space-2);
+    font-size: 0.875rem;
+    color: var(--neutral-600);
+}
+
+.levvie-order-id {
+    font-weight: 600;
+    color: var(--neutral-900);
+}
+
+.levvie-order-icon {
+    color: var(--primary-500);
+    font-size: 0.75rem;
+}
+
+.levvie-order-header-decoration {
+    padding: 0 var(--levvie-space-6);
+}
+
+.levvie-order-decoration-line {
+    height: 1px;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        var(--neutral-300) 50%, 
+        transparent 100%);
+}
+
+/* Order Status */
+.levvie-order-status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--levvie-space-2);
+    padding: var(--levvie-space-1) var(--levvie-space-3) var(--levvie-space-1) var(--levvie-space-2);
+    border-radius: var(--levvie-radius-full);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+}
+
+.levvie-order-status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--levvie-radius-full);
+    flex-shrink: 0;
+}
+
+.levvie-order-status-text {
+    position: relative;
+}
+
+/* Status Colors */
+.levvie-status-pending {
+    background: rgba(255, 193, 7, 0.1);
+    color: var(--warning);
+    border: 1px solid rgba(255, 193, 7, 0.2);
+}
+
+.levvie-status-pending .levvie-order-status-dot {
+    background: var(--warning);
+    animation: levvie-pulse 2s infinite;
+}
+
+.levvie-status-confirmed {
+    background: rgba(33, 150, 243, 0.1);
+    color: var(--info);
+    border: 1px solid rgba(33, 150, 243, 0.2);
+}
+
+.levvie-status-confirmed .levvie-order-status-dot {
+    background: var(--info);
+}
+
+.levvie-status-preparing {
+    background: rgba(255, 152, 0, 0.1);
+    color: var(--primary-500);
+    border: 1px solid rgba(255, 152, 0, 0.2);
+}
+
+.levvie-status-preparing .levvie-order-status-dot {
+    background: var(--primary-500);
+    animation: levvie-pulse 1.5s infinite;
+}
+
+.levvie-status-ready {
+    background: rgba(76, 175, 80, 0.1);
+    color: var(--success);
+    border: 1px solid rgba(76, 175, 80, 0.2);
+}
+
+.levvie-status-ready .levvie-order-status-dot {
+    background: var(--success);
+}
+
+.levvie-status-delivered {
+    background: rgba(76, 175, 80, 0.1);
+    color: var(--success);
+    border: 1px solid rgba(76, 175, 80, 0.2);
+}
+
+.levvie-status-delivered .levvie-order-status-dot {
+    background: var(--success);
+}
+
+.levvie-status-cancelled {
+    background: rgba(244, 67, 54, 0.1);
+    color: var(--error);
+    border: 1px solid rgba(244, 67, 54, 0.2);
+}
+
+.levvie-status-cancelled .levvie-order-status-dot {
+    background: var(--error);
+}
+
+/* Order Body */
+.levvie-order-body {
+    padding: var(--levvie-space-6);
+}
+
+.levvie-order-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--levvie-space-4);
+    margin-bottom: var(--levvie-space-6);
+    padding-bottom: var(--levvie-space-6);
+    border-bottom: 1px solid var(--neutral-200);
+}
+
+.levvie-summary-item {
+    display: flex;
+    align-items: center;
+    gap: var(--levvie-space-3);
+    padding: var(--levvie-space-3);
+    background: var(--neutral-50);
+    border-radius: var(--levvie-radius-lg);
+    border: 1px solid var(--neutral-200);
+    transition: all var(--levvie-transition-normal);
+}
+
+.levvie-summary-item:hover {
+    background: var(--neutral-100);
+    transform: translateX(4px);
+}
+
+.levvie-summary-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--neutral-100);
+    border-radius: var(--levvie-radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-500);
+    flex-shrink: 0;
+    font-size: 1rem;
+}
+
+.levvie-summary-content {
+    flex: 1;
+}
+
+.levvie-summary-label {
+    font-size: 0.75rem;
+    color: var(--neutral-600);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+}
+
+.levvie-summary-value {
+    font-weight: 600;
+    color: var(--neutral-900);
+    font-size: 0.9375rem;
+}
+
+/* Order Items */
+.levvie-order-items {
+    margin-top: var(--levvie-space-6);
+}
+
+.levvie-items-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--levvie-space-4);
+}
+
+.levvie-items-title {
+    display: flex;
+    align-items: center;
+    gap: var(--levvie-space-2);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--neutral-900);
+    margin: 0;
+}
+
+.levvie-items-title-icon {
+    color: var(--primary-500);
+    font-size: 0.875rem;
+}
+
+.levvie-items-count {
+    font-size: 0.75rem;
+    color: var(--neutral-600);
+    background: var(--neutral-100);
+    padding: 2px 8px;
+    border-radius: var(--levvie-radius-full);
+}
+
+.levvie-items-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--levvie-space-3);
+}
+
+.levvie-order-item {
+    padding: var(--levvie-space-3) var(--levvie-space-4);
+    background: var(--neutral-50);
+    border-radius: var(--levvie-radius-lg);
+    border: 1px solid var(--neutral-200);
+    transition: all var(--levvie-transition-normal);
+    position: relative;
+    animation: levvie-itemSlideIn 0.3s ease-out forwards;
+    animation-delay: calc(var(--item-index, 0) * 0.05s);
+    opacity: 0;
+}
+
+@keyframes levvie-itemSlideIn {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.levvie-animated-item {
+    opacity: 0;
+    transform: translateX(-20px);
+}
+
+.levvie-order-item:hover {
+    background: var(--neutral-100);
+    transform: translateX(8px);
+}
+
+.levvie-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--levvie-space-2);
+}
+
+.levvie-item-name {
+    font-weight: 500;
+    color: var(--neutral-900);
+}
+
+.levvie-item-details {
+    display: flex;
+    align-items: center;
+    gap: var(--levvie-space-4);
+    font-size: 0.875rem;
+    color: var(--neutral-600);
+}
+
+.levvie-item-detail-icon {
+    color: var(--primary-500);
+    margin-right: 4px;
+    font-size: 0.75rem;
+}
+
+.levvie-item-quantity {
+    background: var(--neutral-200);
+    padding: 1px 8px;
+    border-radius: var(--levvie-radius-sm);
+}
+
+.levvie-item-price {
+    font-weight: 600;
+    color: var(--primary-600);
+}
+
+.levvie-item-notes {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--levvie-space-2);
+    font-size: 0.75rem;
+    color: var(--neutral-600);
+    padding-top: var(--levvie-space-2);
+    border-top: 1px dashed var(--neutral-300);
+}
+
+.levvie-notes-icon {
+    color: var(--primary-500);
+    font-size: 0.75rem;
+    margin-top: 1px;
+}
+
+.levvie-item-decoration {
+    position: absolute;
+    top: 50%;
+    right: var(--levvie-space-4);
+    transform: translateY(-50%);
+}
+
+.levvie-item-decoration-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--primary-500);
+    border-radius: var(--levvie-radius-full);
+    opacity: 0.5;
+}
+
+/* Order Footer */
+.levvie-order-footer {
+    padding: var(--levvie-space-6);
+    background: var(--neutral-50);
+    border-top: 1px solid var(--neutral-200);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--levvie-space-4);
+}
+
+.levvie-order-total {
+    display: flex;
+    align-items: baseline;
+    gap: var(--levvie-space-2);
+}
+
+.levvie-total-label {
+    font-size: 0.875rem;
+    color: var(--neutral-600);
+}
+
+.levvie-total-amount {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+}
+
+.levvie-total-currency {
+    font-size: 0.875rem;
+    color: var(--neutral-700);
+    margin-right: 2px;
+}
+
+.levvie-total-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-600);
+    line-height: 1;
+}
+
+.levvie-order-actions {
+    display: flex;
+    gap: var(--levvie-space-2);
+}
+
+/* Empty State */
+.levvie-empty-state {
+    text-align: center;
+    padding: var(--levvie-space-20) var(--levvie-space-6);
+    animation: levvie-fadeInUp 0.6s ease-out;
+}
+
+.levvie-empty-icon {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto var(--levvie-space-6);
+    position: relative;
+}
+
+.levvie-empty-icon-inner {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--neutral-100), var(--neutral-200));
+    border-radius: var(--levvie-radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--neutral-400);
+    font-size: 3rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.levvie-empty-icon-inner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, 
+        transparent 0%, 
+        rgba(255, 255, 255, 0.3) 50%, 
+        transparent 100%);
+    animation: levvie-shine 3s infinite;
+}
+
+.levvie-empty-title {
+    font-size: 2rem;
+    margin-bottom: var(--levvie-space-2);
+    color: var(--neutral-900);
+    font-weight: 700;
+}
+
+.levvie-empty-description {
+    color: var(--neutral-600);
+    margin-bottom: var(--levvie-space-8);
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 1.125rem;
+    line-height: 1.6;
+}
+
+.levvie-empty-btn {
+    padding: var(--levvie-space-3) var(--levvie-space-8);
+    font-size: 1rem;
+}
+
+/* Loading Indicator */
+.levvie-loading-indicator {
+    text-align: center;
+    padding: var(--levvie-space-12);
+    display: none;
+}
+
+.levvie-spinner {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    margin: 0 auto var(--levvie-space-4);
+}
+
+.levvie-spinner-circle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 3px solid transparent;
+    border-top-color: var(--primary-500);
+    border-radius: var(--levvie-radius-full);
+    animation: levvie-spin 1s linear infinite;
+}
+
+.levvie-spinner-circle-2 {
+    border-top-color: var(--primary-300);
+    animation: levvie-spin 2s linear infinite reverse;
+}
+
+.levvie-loading-text {
+    color: var(--neutral-600);
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+/* Load More Container */
+.levvie-load-more-container {
+    text-align: center;
+    padding: var(--levvie-space-8) 0;
+}
+
+.levvie-load-more-btn {
+    padding: var(--levvie-space-3) var(--levvie-space-8);
+}
+
+/* Modal */
+.levvie-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+    padding: var(--levvie-space-6);
+}
+
+.levvie-modal.show {
+    display: flex;
+    animation: levvie-modalFadeIn 0.3s ease-out;
+}
+
+.levvie-modal-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+}
+
+.levvie-modal-content {
+    background: white;
+    border-radius: var(--levvie-radius-xl);
+    box-shadow: var(--levvie-shadow-2xl);
+    max-width: 600px;
+    width: 100%;
+    max-height: 80vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 1;
+    animation: levvie-modalSlideUp 0.3s ease-out;
+}
+
+.levvie-modal-elevated {
+    border: 1px solid var(--neutral-200);
+}
+
+.levvie-modal-header {
+    padding: var(--levvie-space-6);
+    border-bottom: 1px solid var(--neutral-200);
+    background: linear-gradient(135deg, var(--neutral-50), var(--neutral-100));
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.levvie-modal-header-content {
+    flex: 1;
+}
+
+.levvie-modal-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--neutral-900);
+    margin: 0 0 var(--levvie-space-2);
+}
+
+.levvie-modal-subtitle {
+    display: flex;
+    align-items: center;
+    gap: var(--levvie-space-2);
+    font-size: 0.875rem;
+    color: var(--neutral-600);
+}
+
+.levvie-modal-subtitle-icon {
+    color: var(--primary-500);
+    font-size: 0.875rem;
+}
+
+.levvie-modal-close {
+    background: none;
+    border: none;
+    color: var(--neutral-600);
+    font-size: 1.25rem;
+    cursor: pointer;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--levvie-radius-full);
+    transition: all var(--levvie-transition-fast);
+    margin-left: var(--levvie-space-2);
+}
+
+.levvie-modal-close:hover {
+    background: var(--neutral-100);
+    color: var(--neutral-900);
+}
+
+.levvie-modal-close-icon {
+    font-size: 1rem;
+}
+
+.levvie-modal-body {
+    padding: var(--levvie-space-6);
+    overflow-y: auto;
+    flex: 1;
+}
+
+.levvie-modal-footer {
+    padding: var(--levvie-space-6);
+    border-top: 1px solid var(--neutral-200);
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--levvie-space-3);
+}
+
+.levvie-modal-btn {
+    padding: var(--levvie-space-3) var(--levvie-space-6);
+}
+
+/* Animations */
+@keyframes levvie-slideDown {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes levvie-fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes levvie-slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes levvie-float {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+    50% {
+        transform: translate(20px, -20px);
+    }
+}
+
+@keyframes levvie-pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@keyframes levvie-textReveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes levvie-gradientPulse {
+    0%, 100% {
+        opacity: 0.5;
+    }
+    50% {
+        opacity: 0.8;
+    }
+}
+
+@keyframes levvie-spin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes levvie-shine {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes levvie-modalFadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes levvie-modalSlideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .levvie-filter-row {
+        grid-template-columns: 1fr;
+        gap: var(--levvie-space-6);
+    }
+    
+    .levvie-order-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .levvie-order-history-hero {
+        padding: var(--levvie-space-16) 0 var(--levvie-space-12);
+    }
+    
+    .levvie-hero-title {
+        font-size: 3rem;
+    }
+    
+    .levvie-order-footer {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--levvie-space-4);
+    }
+    
+    .levvie-order-actions {
+        justify-content: center;
+    }
+    
+    .levvie-order-header-main {
+        flex-direction: column;
+        gap: var(--levvie-space-3);
+        align-items: stretch;
+    }
+    
+    .levvie-order-status {
+        align-self: flex-start;
+    }
+    
+    .levvie-order-summary {
+        grid-template-columns: 1fr;
+    }
+    
+    .levvie-date-range {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .levvie-status-filters {
+        overflow-x: auto;
+        padding-bottom: var(--levvie-space-2);
+        -webkit-overflow-scrolling: touch;
+    }
+    
+    .levvie-status-filter {
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 480px) {
+    .levvie-order-history-hero {
+        padding: var(--levvie-space-12) 0 var(--levvie-space-8);
+    }
+    
+    .levvie-hero-title {
+        font-size: 2.5rem;
+    }
+    
+    .levvie-hero-subtitle {
+        font-size: 1.125rem;
+    }
+    
+    .levvie-filters-card,
+    .levvie-order-card {
+        margin-left: -var(--levvie-space-4);
+        margin-right: -var(--levvie-space-4);
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+    }
+    
+    .levvie-modal-content {
+        margin: 0;
+        border-radius: 0;
+        max-height: 100vh;
+    }
+    
+    .levvie-modal-header,
+    .levvie-modal-body,
+    .levvie-modal-footer {
+        padding: var(--levvie-space-4);
+    }
+}

@@ -1,0 +1,69 @@
+/* Manager Export Excel Styling - Redirect page */
+body {
+    font-family: 'Inter', 'Roboto', sans-serif;
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.export-container {
+    background: white;
+    padding: 40px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    max-width: 500px;
+}
+
+.export-icon {
+    font-size: 48px;
+    color: #ff9800;
+    margin-bottom: 20px;
+}
+
+.export-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #1f2937;
+    margin-bottom: 10px;
+}
+
+.export-message {
+    color: #6b7280;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+.export-links {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.export-btn {
+    display: inline-block;
+    padding: 12px 24px;
+    background: #ff9800;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.export-btn:hover {
+    background: #f57c00;
+    transform: translateY(-2px);
+}
+
+.export-btn.secondary {
+    background: #e5e7eb;
+    color: #374151;
+}
+
+.export-btn.secondary:hover {
+    background: #d1d5db;
+}

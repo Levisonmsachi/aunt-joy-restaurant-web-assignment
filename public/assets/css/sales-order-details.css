@@ -1,0 +1,241 @@
+/* Sales Order Details Styling */
+:root {
+    --sales-primary: #ff9800;
+    --sales-secondary: #f57c00;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.row {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: var(--space-lg);
+}
+
+.col-main {
+    flex: 1;
+}
+
+.col-sidebar {
+    width: 300px;
+}
+
+.card {
+    background: white;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    margin-bottom: var(--space-lg);
+}
+
+.card-header {
+    padding: var(--space-lg);
+    background: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.card-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1f2937;
+    margin: 0;
+}
+
+.card-body {
+    padding: var(--space-lg);
+}
+
+.order-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-lg);
+    margin-bottom: var(--space-lg);
+}
+
+.info-item label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #6b7280;
+    margin-bottom: 4px;
+    display: block;
+}
+
+.info-item p {
+    font-size: 14px;
+    color: #1f2937;
+    margin: 0;
+}
+
+.delivery-address {
+    padding: var(--space-md);
+    background: #f9fafb;
+    border-radius: var(--radius-md);
+}
+
+.delivery-address label {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #6b7280;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.delivery-address p {
+    font-size: 14px;
+    color: #1f2937;
+    margin: 0;
+    line-height: 1.6;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.items-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.items-table thead th {
+    padding: var(--space-md);
+    text-align: left;
+    font-weight: 600;
+    background: #f3f4f6;
+    border-bottom: 2px solid #e5e7eb;
+    font-size: 14px;
+}
+
+.items-table tbody td {
+    padding: var(--space-md);
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 14px;
+}
+
+.items-table tbody tr:hover {
+    background: #f9fafb;
+}
+
+.total-row {
+    background: #f0fdf4;
+    font-weight: 600;
+    color: var(--sales-primary);
+}
+
+.orders-list {
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.order-link {
+    display: block;
+    padding: var(--space-md);
+    border-bottom: 1px solid #e5e7eb;
+    text-decoration: none;
+    transition: all 0.2s;
+    color: #1f2937;
+}
+
+.order-link:hover {
+    background: #f9fafb;
+    border-left: 3px solid var(--sales-primary);
+    padding-left: calc(var(--space-md) - 3px);
+}
+
+.order-link.active {
+    background: #f0fdf4;
+    border-left: 3px solid var(--sales-primary);
+    padding-left: calc(var(--space-md) - 3px);
+}
+
+.order-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.order-number {
+    font-weight: 600;
+    color: #1f2937;
+}
+
+.order-customer {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.order-amount {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--sales-primary);
+}
+
+.mini-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    width: fit-content;
+}
+
+.badge-pending {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.badge-processing {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.badge-completed {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.badge-delivered {
+    background: #e0e7ff;
+    color: #3730a3;
+}
+
+.badge-cancelled {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+@media (max-width: 1024px) {
+    .row {
+        grid-template-columns: 1fr;
+    }
+
+    .col-sidebar {
+        width: 100%;
+    }
+
+    .order-info-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-md);
+    }
+
+    .order-info-grid {
+        grid-template-columns: 1fr;
+    }
+}

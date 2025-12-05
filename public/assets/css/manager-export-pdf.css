@@ -1,0 +1,43 @@
+/* Manager Export PDF - Inline styling used in HTML */
+/* This file is kept for consistency and future enhancements */
+
+:root {
+    --manager-primary: #ff9800;
+    --manager-secondary: #f57c00;
+}
+
+/* Fallback styles if inline styles fail */
+body {
+    font-family: Arial, sans-serif;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+thead {
+    background: #ff9800;
+    color: white;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border: 1px solid #ddd;
+}
+
+tbody tr:nth-child(even) {
+    background: #f8f9fa;
+}
+
+@media print {
+    body {
+        padding: 0;
+    }
+    
+    .print-btn {
+        display: none;
+    }
+}

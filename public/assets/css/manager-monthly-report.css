@@ -1,0 +1,89 @@
+/* Manager Monthly Report Styling */
+:root {
+    --manager-primary: #ff9800;
+    --manager-secondary: #f57c00;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.15);
+}
+
+.card {
+    background: white;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    margin-bottom: var(--space-lg);
+}
+
+.card-header {
+    padding: var(--space-lg);
+    background: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.card-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1f2937;
+    margin: 0;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+.data-table thead th {
+    padding: var(--space-md);
+    text-align: left;
+    font-weight: 600;
+    background: #f3f4f6;
+    border-bottom: 2px solid #e5e7eb;
+    font-size: 14px;
+    color: #374151;
+}
+
+.data-table tbody td {
+    padding: var(--space-md);
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 14px;
+    color: #1f2937;
+}
+
+.data-table tbody tr:hover {
+    background: #f9fafb;
+}
+
+.data-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+@media (max-width: 768px) {
+    .data-table {
+        font-size: 12px;
+    }
+
+    .data-table thead th,
+    .data-table tbody td {
+        padding: var(--space-sm);
+    }
+
+    .card-header {
+        padding: var(--space-md);
+    }
+
+    .card-header h2 {
+        font-size: 16px;
+    }
+}
