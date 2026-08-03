@@ -75,11 +75,6 @@
                     </div>
                     <span class="adm-sidebar__link-text">Add User</span>
                 </a>
-                <a href="../admin/roles.php" class="adm-sidebar__link" data-page="roles">
-                    <div class="adm-sidebar__link-icon">
-                        <i class="fas fa-user-shield"></i>
-                    </div>
-                    <span class="adm-sidebar__link-text">Roles & Permissions</span>
                 </a>
             </div>
         </div>
@@ -87,18 +82,7 @@
         <div class="adm-sidebar__section">
             <h3 class="adm-sidebar__section-title">Analytics & Tools</h3>
             <div class="adm-sidebar__links">
-                <a href="../admin/analytics.php" class="adm-sidebar__link" data-page="analytics">
-                    <div class="adm-sidebar__link-icon">
-                        <i class="fas fa-chart-line"></i>
-                    </div>
-                    <span class="adm-sidebar__link-text">Analytics</span>
-                </a>
-                <a href="../admin/reports.php" class="adm-sidebar__link" data-page="reports">
-                    <div class="adm-sidebar__link-icon">
-                        <i class="fas fa-chart-bar"></i>
-                    </div>
-                    <span class="adm-sidebar__link-text">Reports</span>
-                </a>
+               
                 <a href="../admin/toggle-availability.php" class="adm-sidebar__link" data-page="availability">
                     <div class="adm-sidebar__link-icon">
                         <i class="fas fa-toggle-on"></i>

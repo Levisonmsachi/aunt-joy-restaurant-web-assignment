@@ -47,6 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -54,8 +55,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <link rel="stylesheet" href="../../public/assets/css/public-style.css">
     <link rel="stylesheet" href="../../public/assets/css/admin-dashboard.css">
     <link rel="stylesheet" href="../../public/assets/css/admin-meals.css">
+    <link rel="stylesheet" href="../../public/assets/css/cateee.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
+
 <body class="admin-body">
     <div class="admin-layout">
         <?php include '../partials/admin-sidebar.php'; ?>
@@ -66,7 +69,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </header>
             <div class="admin-content">
                 <div class="stats-grid">
-                    <div class="stat-card"><h3>Total Categories</h3><p class="stat-number"><?php echo $total_categories; ?></p></div>
+                    <div class="stat-card">
+                        <h3>Total Categories</h3>
+                        <p class="stat-number"><?php echo $total_categories; ?></p>
+                    </div>
                 </div>
                 <div class="card">
                     <div class="card-header">
@@ -86,7 +92,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <div class="table-responsive">
                         <table class="data-table">
                             <thead>
-                                <tr><th>Name</th><th>Description</th><th>Meals</th></tr>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Description</th>
+                                    <th>Meals</th>
+                                </tr>
                             </thead>
                             <tbody>
                                 <?php foreach ($categories as $cat): ?>
@@ -105,4 +115,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </div>
     <script src="../../public/assets/js/private-header.js"></script>
 </body>
+
 </html>

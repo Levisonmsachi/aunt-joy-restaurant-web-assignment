@@ -1,0 +1,391 @@
+/* === ADMIN USERS MANAGEMENT - COMPACT STYLES === */
+
+/* Admin Layout (copied from cateee.css) */
+.admin-body {
+    background: var(--neutral-50);
+    min-height: 100vh;
+    font-family: var(--font-family);
+}
+
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+.admin-main {
+    flex: 1;
+    margin-left: 280px; /* Matches sidebar width - copied from cateee.css */
+    padding: var(--space-6); /* Changed from var(--space-4) to match cateee */
+    transition: margin-left var(--transition-normal);
+}
+
+/* Admin Header (copied and compacted from cateee.css) */
+.admin-header {
+    background: white;
+    border-radius: var(--radius-lg);
+    padding: var(--space-6); /* Changed from var(--space-3) to match cateee */
+    margin-bottom: var(--space-6); /* Changed from var(--space-4) to match cateee */
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--neutral-200);
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.admin-header h1 {
+    font-size: 1.75rem; /* Changed from 1.5rem to match cateee */
+    font-weight: var(--font-weight-semibold);
+    color: var(--neutral-900);
+    margin-bottom: var(--space-2);
+    background: linear-gradient(135deg, var(--neutral-900), var(--primary-600));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.admin-header p {
+    color: var(--neutral-600);
+    font-size: 0.95rem; /* Changed from 0.875rem to match cateee */
+    margin: 0;
+}
+
+/* Admin Content */
+.admin-content {
+    padding: 0; /* Changed from var(--space-4) - padding now handled by admin-main */
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* Changed from 180px to match cateee */
+    gap: var(--space-4); /* Changed from var(--space-3) to match cateee */
+    margin-bottom: var(--space-6); /* Changed from var(--space-4) to match cateee */
+    animation: fadeInUp 0.6s ease-out 0.1s both;
+}
+
+.stat-card {
+    background: white;
+    border-radius: var(--radius-lg); /* Changed from radius-md to match cateee */
+    padding: var(--space-6); /* Changed from var(--space-3) to match cateee */
+    border: 1px solid var(--neutral-200);
+    transition: all var(--transition-normal); /* Changed from transition-fast to match cateee */
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(to bottom, var(--primary-500), var(--primary-700));
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--primary-300);
+}
+
+.stat-card h3 {
+    font-size: 0.875rem;
+    color: var(--neutral-600);
+    margin-bottom: var(--space-2);
+    font-weight: var(--font-weight-medium);
+}
+
+.stat-number {
+    font-size: 2rem; /* Changed from 1.5rem to match cateee */
+    font-weight: var(--font-weight-bold);
+    color: var(--primary-600); /* Changed from neutral-900 to match cateee */
+    line-height: 1;
+    margin: 0;
+}
+
+.card {
+    background: white;
+    border-radius: var(--radius-lg); /* Changed from radius-md to match cateee */
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--neutral-200);
+    animation: fadeInUp 0.6s ease-out;
+    transition: all var(--transition-normal); /* Changed from no transition to match cateee */
+    margin-bottom: var(--space-6); /* Changed from var(--space-4) to match cateee */
+}
+
+.card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.card-header {
+    padding: var(--space-6); /* Changed from var(--space-3) to match cateee */
+    border-bottom: 1px solid var(--neutral-200);
+    background: var(--neutral-50);
+}
+
+.card-header h2 {
+    font-size: 1.25rem; /* Changed from 1.125rem to match cateee */
+    font-weight: var(--font-weight-semibold);
+    color: var(--neutral-900);
+    margin: 0;
+}
+
+.table-responsive {
+    overflow-x: auto;
+    max-height: calc(100vh - 400px); /* Adjusted for new margins */
+    overflow-y: auto;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem; /* Changed from 0.875rem to match cateee */
+    min-width: 600px; /* Added from cateee.css */
+}
+
+.data-table thead {
+    background: var(--neutral-50);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 2px solid var(--neutral-200); /* Added from cateee.css */
+}
+
+.data-table th {
+    padding: var(--space-4) var(--space-6); /* Changed from space-2/3 to match cateee */
+    text-align: left;
+    font-weight: var(--font-weight-semibold);
+    color: var(--neutral-700);
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.data-table tbody tr {
+    border-bottom: 1px solid var(--neutral-200);
+    transition: all var(--transition-normal); /* Added from cateee.css */
+}
+
+.data-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.data-table tbody tr:hover {
+    background: var(--neutral-50);
+}
+
+.data-table td {
+    padding: var(--space-4) var(--space-6); /* Changed from space-2/3 to match cateee */
+    color: var(--neutral-700); /* Changed from neutral-800 to match cateee */
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.data-table td:first-child {
+    font-weight: var(--font-weight-medium); /* Added from cateee.css */
+    color: var(--neutral-900); /* Added from cateee.css */
+}
+
+.data-table td:nth-child(2) {
+    color: var(--neutral-600); /* Added from cateee.css */
+    max-width: 300px; /* Added from cateee.css */
+    overflow: hidden; /* Added from cateee.css */
+    text-overflow: ellipsis; /* Added from cateee.css */
+    white-space: nowrap; /* Added from cateee.css */
+}
+
+.data-table td:nth-child(4) { /* Role column */
+    font-weight: var(--font-weight-semibold); /* Added from cateee.css */
+    color: var(--primary-600); /* Added from cateee.css */
+    width: 100px; /* Added from cateee.css */
+}
+
+/* Animations (copied from cateee.css) */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Keep the rest of your existing styles below... */
+
+/* Compact badges */
+.badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    line-height: 1.2;
+}
+
+.badge-admin {
+    background: rgba(59, 130, 246, 0.1);
+    color: #1e40af;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.badge-customer {
+    background: rgba(34, 197, 94, 0.1);
+    color: #166534;
+    border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.badge-manager {
+    background: rgba(249, 115, 22, 0.1);
+    color: #92400e;
+    border: 1px solid rgba(249, 115, 22, 0.2);
+}
+
+.badge-sales {
+    background: rgba(139, 92, 246, 0.1);
+    color: #3730a3;
+    border: 1px solid rgba(139, 92, 246, 0.2);
+}
+
+.badge.active {
+    background: rgba(34, 197, 94, 0.1);
+    color: #166534;
+    border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.badge.inactive {
+    background: rgba(239, 68, 68, 0.1);
+    color: #991b1b;
+    border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+/* Compact action buttons */
+.btn-sm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: var(--primary-50);
+    color: var(--primary-600);
+    border: 1px solid var(--primary-200);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    transition: all var(--transition-fast);
+    font-size: 0.875rem;
+}
+
+.btn-sm:hover {
+    background: var(--primary-100);
+    border-color: var(--primary-300);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+/* Header button */
+.header-right .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-6);
+    background: linear-gradient(135deg, var(--primary-500), var(--primary-700));
+    color: white;
+    border: none;
+    border-radius: var(--radius-md);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    transition: all var(--transition-normal);
+    font-family: inherit;
+    font-size: 0.95rem;
+    text-decoration: none;
+}
+
+.header-right .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+    background: linear-gradient(135deg, var(--primary-600), var(--primary-800));
+}
+
+.header-right .btn-primary i {
+    font-size: 0.875rem;
+}
+
+/* Responsive Design (updated to match cateee.css) */
+@media (max-width: 1024px) {
+    .admin-main {
+        margin-left: 240px;
+    }
+}
+
+@media (max-width: 768px) {
+    .admin-main {
+        margin-left: 0;
+        padding: var(--space-4);
+    }
+    
+    .admin-header {
+        padding: var(--space-4);
+        margin-bottom: var(--space-4);
+    }
+    
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .card-header,
+    .data-table th,
+    .data-table td {
+        padding: var(--space-3) var(--space-4);
+    }
+    
+    .table-responsive {
+        margin: 0 calc(-1 * var(--space-4));
+        width: calc(100% + 2 * var(--space-4));
+        max-height: calc(100vh - 300px);
+    }
+    
+    .admin-header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .admin-header p {
+        font-size: 0.875rem;
+    }
+    
+    .stat-number {
+        font-size: 1.75rem;
+    }
+    
+    .data-table {
+        min-width: 400px;
+        font-size: 0.875rem;
+    }
+    
+    .badge {
+        padding: 1px 6px;
+        font-size: 0.625rem;
+    }
+    
+    .btn-sm {
+        width: 24px;
+        height: 24px;
+        font-size: 0.75rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-header h1 {
+        font-size: 1.25rem;
+    }
+    
+    .card-header h2 {
+        font-size: 1rem;
+    }
+    
+    .table-responsive {
+        max-height: calc(100vh - 250px);
+    }
+}
